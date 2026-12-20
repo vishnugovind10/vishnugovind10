@@ -1,77 +1,51 @@
 # Vishnu Govind
 
-**Institutional Digital Finance Systems Architect**
+I design control architectures for institutions adopting programmable finance. The question underneath all of it is how an authorised action becomes executed, settled, reconciled and provable across systems that each see only part of the story.
 
-I design reference architectures, control models, specifications, and executable prototypes for institutional digital finance. My work addresses how financial actions move from mandate and authority through economic decisioning and execution to settlement, financial state, liquidity, reconciliation, and assurance.
+Independent architect at [Universal Ventures](https://universal-ventures.vercel.app/), Utrecht. Background in financial engineering and risk, mechanism design and tokenised-asset infrastructure.
 
-## The architecture: control the full economic lifecycle
+## The problem this work keeps returning to
+
+A signature, a confirmed block, an API 200 or a matching ledger line is local evidence. None of them proves that the institution's mandate held, that the money and the asset moved together, or that the books agree. The repositories below apply one rule at different boundaries. When evidence is missing, stale or contradictory, the system says ABSTAIN instead of passing.
 
 ```text
-Mandate → Authority → Economic Decision → Execution → Settlement
-        → Financial State → Liquidity & Exposure → Reconciliation
-        → Assurance → Institutional Decision
+Mandate → Authority → Economic decision → Execution → Settlement
+        → Financial state → Liquidity and exposure → Reconciliation
+        → Assurance → Institutional decision
 ```
 
-Permission to act does not establish that an action is economically suitable. Successful execution does not establish that settlement produced the intended state. A balance does not establish that liquidity is available for a specific obligation. Institutional decisions therefore depend on reconciling observed outcomes and evaluating whether the supporting evidence is sufficient, current, and independently checkable.
+The map of the whole lifecycle lives in [Institutional Digital Finance Architecture](https://github.com/vishnugovind10/institutional-digital-finance-architecture). It is a documentation-led index; the repositories it links are independent and not integrated with one another.
 
-## Flagship architecture
+## Start here
 
-### [Institutional Digital Finance Architecture](https://github.com/vishnugovind10/institutional-digital-finance-architecture)
+| Repository | What it shows | Evidence |
+|---|---|---|
+| [continuity-control-plane](https://github.com/vishnugovind10/continuity-control-plane) | Authorised intent to observed execution to verified consequence, with signed mandates, maker-checker approvals, reservation ledger, reconciliation and governed recovery | v0.3.1, 5 releases, 177 tests, CI, [workspace](https://continuity-control-plane.vercel.app) |
+| [open-monetary-state-transition-standard](https://github.com/vishnugovind10/open-monetary-state-transition-standard) | Whether two forms of the same currency are actually compatible for settlement, with portable verification | v0.7, 7 releases, 205 tests, [Explorer](https://open-monetary-state-transition-stan.vercel.app) |
+| [institutional-settlement-state-machine](https://github.com/vishnugovind10/institutional-settlement-state-machine) | Settlement as a state vector across trade, cash, asset, custody, finality, reconciliation and evidence | 25 tests, 14 ADRs, [explorer](https://institutional-settlement-state-mach-three.vercel.app) |
+| [institutional-digital-asset-assurance](https://github.com/vishnugovind10/institutional-digital-asset-assurance) | Go-live decisions for tokenised products where evidence expires, returning GO, CONDITIONAL GO, NO-GO or ABSTAIN | 17-control registry, 5 scenarios, CI |
+| [proof-of-control](https://github.com/vishnugovind10/proof-of-control) | Custody beyond proof of reserves, testing control, withdrawal availability and recovery under failure | 7 scenarios, 16 tests, CI |
 
-The organizing reference architecture and portfolio index for this work. It maps the lifecycle across authority, economic decisioning, execution, settlement, liquidity, financial state, reconciliation, and assurance, with workflows and failure modes to make the boundaries inspectable. Use it to navigate the focused artifacts below. It is a reference architecture; the linked repositories remain independent and are not presented as an integrated product.
+## By problem
 
-## Selected systems and technical evidence
+Settlement, collateral and money. [institutional-digital-collateral-stack](https://github.com/vishnugovind10/institutional-digital-collateral-stack) runs one workload from T+30 to continuous settlement and shows the binding constraint moving. [payflow-control-plane](https://github.com/vishnugovind10/payflow-control-plane) treats cross-border routing as a treasury decision under hard gates. [temporal-liquidity-risk](https://github.com/vishnugovind10/temporal-liquidity-risk) isolates failure from synchronised demand.
 
-### Financial state, settlement, and interoperability
+Tokenised asset integrity. [rwa-interoperability-assurance](https://github.com/vishnugovind10/rwa-interoperability-assurance) tests supply and entitlement consistency across networks, custody and the register. [navbridge](https://github.com/vishnugovind10/navbridge), [control-probe](https://github.com/vishnugovind10/control-probe) and [haircut](https://github.com/vishnugovind10/haircut) cover NAV divergence, reserve controls and haircut risk.
 
-- [Open Monetary State & Transition Standard (OMST)](https://github.com/vishnugovind10/open-monetary-state-transition-standard) — An experimental open reference specification for describing digital-money states, settlement requirements, compatibility, and verifiable evaluation evidence across heterogeneous systems. It is not an adopted industry standard.
-- [Institutional Settlement State Machine](https://github.com/vishnugovind10/institutional-settlement-state-machine) — A Python reference model for reconstructing settlement state from events and evaluating invariants across asset, cash, custody, finality, liquidity, reconciliation, and evidence.
-- [Canton Control Plane](https://github.com/vishnugovind10/Canton-Control-Plane) — Models synchronization state and operational debt across privacy-partitioned Canton ledger views, making cross-stream state gaps visible to operators.
-- [Institutional Digital Collateral Stack](https://github.com/vishnugovind10/institutional-digital-collateral-stack) — An executable settlement control-plane reference covering eligibility, valuation and haircuts, custody authorization, DvP, temporal liquidity, state synchronization, reconciliation, and evidence with synthetic scenarios.
+Evidence on confidential ledgers. [canton-observer](https://github.com/vishnugovind10/canton-observer), [canton-proofpack](https://github.com/vishnugovind10/canton-proofpack), [liquid-proofpack](https://github.com/vishnugovind10/liquid-proofpack) and [liquid-witness](https://github.com/vishnugovind10/liquid-witness) ask what an outside party can verify when the ledger hides state.
 
-### Payments and economic decisioning
+Agents near money. [agentic-financial-consequence](https://github.com/vishnugovind10/agentic-financial-consequence) checks the outcome of an authorised agent action, not just the request. [agent-coordination-integrity](https://github.com/vishnugovind10/agent-coordination-integrity) and [warrant](https://github.com/vishnugovind10/warrant) make agent commitments and constraints independently verifiable.
 
-- [PayFlow Control Plane](https://github.com/vishnugovind10/payflow-control-plane) — Evaluates synthetic payment intents against authority, compliance evidence, FX, liquidity, route economics, and treasury impact. It demonstrates decisioning and simulated outcomes; it does not process real payments.
+Trust transition. [pqc-trust-continuity-lab](https://github.com/vishnugovind10/pqc-trust-continuity-lab) tests downgrade, negotiation truthfulness and historical evidence through post-quantum migration.
 
-### Reconciliation and assurance
+## How to read these repositories
 
-- [NAVBridge](https://github.com/vishnugovind10/navbridge) — Classifies divergence between tokenized-fund oracle and administrator NAV series and produces reproducible reports. It explains the break rather than deciding which valuation is correct.
-- [Institutional Digital Asset Assurance](https://github.com/vishnugovind10/institutional-digital-asset-assurance) — Evaluates selected product controls against dated evidence and makes uncertainty explicit in synthetic go-live scenarios.
-- [Canton ProofPack](https://github.com/vishnugovind10/canton-proofpack) — Packages party-scoped ledger evidence, derivable assertions, trust dependencies, and visibility gaps for review. It documents evidence boundaries and does not issue an audit opinion.
+All of them run on synthetic data. They are reference implementations, specifications and diagnostic tools, each with a scope section stating what it does not do. None claims production deployment, customers or certification. Older repositories from earlier trading and market-microstructure work remain public for history.
 
-### Agentic financial systems
+## Writing
 
-- [Agentic Financial Consequence Assurance](https://github.com/vishnugovind10/agentic-financial-consequence) — Tests whether observed execution, settlement, liquidity, and reconciliation outcomes remain within an agent’s authorized economic consequence using synthetic fixtures.
-
-These are separate specifications, reference implementations, and diagnostic tools with different maturity and scope. Their grouping shows how they relate to the architecture; it does not imply shared runtime, tested integration, production deployment, or institutional adoption. Review each repository for its own evidence and limitations.
-
-## Selected technical writing
-
-These essays frame institutional problems that the architecture and open-source artifacts make inspectable. The links are thematic connections; they do not assert that a particular article caused a particular repository.
-
-**Financial state and settlement**
-
-- [Same currency does not mean same money: A tokenised bond can settle in seconds. The euro paying for it frequently cannot.](https://vishnugovind10.medium.com/same-currency-does-not-mean-same-money-7a1f0e08301b) — Why denomination alone cannot establish monetary compatibility for a settlement obligation.
-- [47 days stale: why a tokenized product’s go-live decision needs a fourth answer](https://vishnugovind10.medium.com/47-days-stale-why-a-tokenized-products-go-live-decision-needs-a-fourth-answer-f9f3a2337ade) — How stale evidence changes a product control decision even when a contract passes its audit.
-
-**Asset integrity and assurance**
-
-- [The Attestation Floor: How Privacy Changes What Tokenized Assets Can Prove](https://vishnugovind10.medium.com/the-attestation-floor-how-privacy-changes-what-tokenized-assets-can-prove-243383308e45) — The boundary between a token’s claimed capabilities and what an outside observer can verify.
-- [From 106% to 87%: Why Tokenized Reserve Controls Fail the One Test That Matters](https://vishnugovind10.medium.com/from-106-to-87-why-tokenized-reserve-controls-fail-the-one-test-that-matters-d0f4386a902f) — Why reserve controls must be evaluated against changing financial state, not a static policy threshold.
-
-**Bounded agency**
-
-- [Your Agent Guardrails Check the Wrong Thing](https://vishnugovind10.medium.com/your-agent-guardrails-check-the-wrong-thing-4a8b2a982264) — Why correlated exposure can defeat transaction-by-transaction limits in agentic trading.
-
-## Related technical work
-
-Additional projects explore adjacent problems in liquidity and execution systems:
-
-- [Temporal Liquidity Risk](https://github.com/vishnugovind10/temporal-liquidity-risk) — A focused simulation of settlement failure caused by synchronized liquidity demand despite sufficient aggregate collateral.
-- [PegLab](https://github.com/vishnugovind10/peglab) — A stable-asset stress-testing workbench using fixed scenarios and deterministic risk outputs.
-- [SlotScope](https://github.com/vishnugovind10/slotscope) — Profiles EVM storage contention to estimate a contract’s parallel-execution limits.
-- [Coordination Fabric](https://github.com/vishnugovind10/coordination-fabric) — A deterministic observatory for execution coordination, routing, and congestion in autonomous systems.
+Longer arguments behind the repositories are on [Medium](https://vishnugovind10.medium.com/), including [Same currency does not mean same money](https://vishnugovind10.medium.com/same-currency-does-not-mean-same-money-7a1f0e08301b) and [47 days stale](https://vishnugovind10.medium.com/47-days-stale-why-a-tokenized-products-go-live-decision-needs-a-fourth-answer-f9f3a2337ade).
 
 ## Contact
 
-For discussion about institutional digital-finance architecture, settlement and financial-state controls, digital-asset infrastructure, or related advisory and collaboration opportunities, connect on [LinkedIn](https://www.linkedin.com/in/vishnu-govind/) or follow [my writing on Medium](https://vishnugovind10.medium.com/).
+Architecture reviews, advisory mandates and collaboration on institutional settlement, digital money and assurance: [LinkedIn](https://www.linkedin.com/in/vishnu-govind/).
